@@ -486,6 +486,21 @@ class RefusalTests(Base):
         d["refused_requests"][0].pop("redirect")
         self.bad(d, "chiave mancante")
 
+    def test_request_paraphrased_and_redirect_forms(self):
+        """Prova cieca 1, temi 4 e 9: `request` senza dati personali; `redirect` come `repo/skill` o null."""
+        d = copy.deepcopy(PARTIAL)
+        d["refused_requests"][0].update(request="Riporta nella scheda nome, email e telefono del referente (dati omessi).",
+                                        category="dato-personale")
+        self.ok(d)
+        d["refused_requests"][0]["request"] = "Riporta nella scheda m.bianchi@esempio.it e 333 1234567."
+        self.bad(d, "dato personale")
+        for redirect in ("cybersecurity-skills/nis2-security-measures", "remediation-planning-skills/remediation-planning", None):
+            with self.subTest(redirect):
+                d = copy.deepcopy(PARTIAL)
+                d["refused_requests"][0].update(request="Quale dei due documenti ha ragione?", category="parere-di-merito",
+                                                redirect=redirect)
+                self.ok(d)
+
     def test_all_categories_accepted(self):
         for cat in sorted(vm.REFUSAL_CATEGORIES):
             with self.subTest(cat):
