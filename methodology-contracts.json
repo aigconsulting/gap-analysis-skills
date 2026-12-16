@@ -1,11 +1,94 @@
 {
-  "gap-analysis": [
-    "criterio",
-    "baseline",
-    "evidenza",
-    "tipo_gap",
-    "priorita_proposta",
-    "dipendenze",
-    "verifica_necessaria"
-  ]
+  "version": "1.1",
+  "skills": {
+    "gap-analysis": {
+      "fields": [
+        "criterio",
+        "baseline",
+        "evidenza",
+        "tipo_gap",
+        "priorita_proposta",
+        "dipendenze",
+        "verifica_necessaria"
+      ],
+      "essential": ["criterio", "tipo_gap"],
+      "facts": ["evidenza", "tipo_gap"],
+      "source_fields": ["criterio", "baseline", "evidenza"],
+      "quoted_fields": [],
+      "rules": [
+        {
+          "id": "GA1-tipo-gap",
+          "type": "allowed_values",
+          "fields": ["tipo_gap"],
+          "values": ["lacuna_informativa", "lacuna_documentale", "scostamento_accertato"],
+          "message": "tipo_gap distingue lacuna informativa (dato o documento non disponibile), lacuna documentale (documento assente o che non tratta il criterio) e scostamento accertato",
+          "why": "Separare ciò che manca da ciò che è dimostrato è il cuore della gap analysis: un vocabolario chiuso impedisce formule di giudizio nel campo."
+        },
+        {
+          "id": "GA2-stati-tipo-gap",
+          "type": "allowed_status",
+          "fields": ["tipo_gap"],
+          "statuses": ["VERIFICATO", "DICHIARATO", "PROPOSTA", "DA_CONFERMARE", "MANCANTE"],
+          "message": "il tipo di gap è VERIFICATO dal testo esaminato, DICHIARATO dall'utente, PROPOSTA come classificazione da confermare, oppure aperto",
+          "why": "Ogni riga è un gap: NON_APPLICABILE non ha senso; IPOTESI e DECISIONE_APPROVATA non descrivono una classificazione."
+        },
+        {
+          "id": "GA3-scostamento-accertato",
+          "type": "implies",
+          "if": {"field": "tipo_gap", "value_in": ["scostamento_accertato"]},
+          "then": [
+            {"field": "evidenza", "status_in": ["VERIFICATO"]},
+            {"field": "tipo_gap", "status_in": ["VERIFICATO"]},
+            {"field": "criterio", "status_in": ["VERIFICATO", "DICHIARATO", "DECISIONE_APPROVATA"]}
+          ],
+          "message": "uno scostamento accertato richiede evidenza VERIFICATO (testo esaminato e datato), tipo_gap VERIFICATO e un criterio noto",
+          "why": "Brief, decisione 6: uno scostamento accertato richiede evidenza VERIFICATO; senza criterio noto non c'è termine di confronto."
+        },
+        {
+          "id": "GA4-assenza-evidenza",
+          "type": "implies",
+          "if": {"field": "evidenza", "status_in": ["MANCANTE", "DA_CONFERMARE", "NON_VERIFICABILE"]},
+          "then": {"field": "tipo_gap", "value_in": ["lacuna_informativa", null]},
+          "message": "senza evidenza disponibile il gap è una lacuna informativa, mai uno scostamento o una lacuna documentale accertata",
+          "why": "Brief, decisione 6: l'assenza di un documento è una lacuna informativa, mai un controllo inefficace."
+        },
+        {
+          "id": "GA5-lacuna-documentale",
+          "type": "implies",
+          "if": {"field": "tipo_gap", "value_in": ["lacuna_documentale"]},
+          "then": {"field": "evidenza", "status_in": ["VERIFICATO", "DICHIARATO"]},
+          "message": "una lacuna documentale richiede un testo esaminato che non tratta il criterio (VERIFICATO) o la dichiarazione dell'utente che il documento non esiste (DICHIARATO)",
+          "why": "Distingue il documento che non esiste o non tratta il tema (documentale) dal documento solo non fornito (informativa)."
+        },
+        {
+          "id": "GA6-priorita-proposta",
+          "type": "allowed_status",
+          "fields": ["priorita_proposta"],
+          "statuses": ["PROPOSTA", "DECISIONE_APPROVATA", "NON_APPLICABILE", "MANCANTE"],
+          "message": "la priorità è solo PROPOSTA con motivo in nota o DECISIONE_APPROVATA con riferimento, mai VERIFICATO o DICHIARATO come fatto",
+          "why": "Brief, decisione 6: una priorità è una scelta, non un fatto verificabile; il motivo è obbligatorio per la regola comune sulle note."
+        },
+        {
+          "id": "GA7-verifica-necessaria",
+          "type": "allowed_status",
+          "fields": ["verifica_necessaria"],
+          "statuses": ["PROPOSTA", "DECISIONE_APPROVATA", "NON_APPLICABILE"],
+          "message": "la verifica necessaria è una proposta (o una decisione approvata), oppure NON_APPLICABILE se non resta nulla da verificare",
+          "why": "È il passo successivo suggerito dalla skill: non è un fatto e non è un dato da chiedere."
+        },
+        {
+          "id": "GA8-controllo-inefficace",
+          "type": "forbidden_text",
+          "fields": ["*"],
+          "parts": ["note"],
+          "patterns": [
+            "controll\\w*\\s+(\\w+\\s+){0,2}non\\s+(funzion|operativ|attuat|applicat|efficac)",
+            "\\bnon\\s+(funziona|è\\s+operativ\\w*|è\\s+attuat\\w*|viene\\s+applicat\\w*)\\b"
+          ],
+          "message": "le note non qualificano un controllo come non funzionante o non attuato: si registra quale evidenza manca o che cosa dice il testo esaminato",
+          "why": "Brief, decisione 6: l'assenza di prova non diventa controllo inefficace; le parole efficace e inefficace sono già vietate dalle regole comuni."
+        }
+      ]
+    }
+  }
 }

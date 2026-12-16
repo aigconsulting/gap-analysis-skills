@@ -1,0 +1,168 @@
+{
+  "version": "1.1",
+  "skill": "gap-analysis",
+  "scope": "Copie di sicurezza e procedura incidenti della Cooperativa Esempio (dati sintetici), rispetto alla politica di continuità e a un obiettivo interno dichiarato.",
+  "outcome": "COMPLETO",
+  "outcome_reason": "Ogni riga ha evidenza esaminata e datata; la scheda non è un'attestazione.",
+  "rows": [
+    {
+      "id": "R1",
+      "data": {
+        "criterio": {
+          "value": "Le copie di sicurezza dei sistemi gestionali sono eseguite ogni giorno e conservate in una sede diversa da quella dei server.",
+          "status": "VERIFICATO",
+          "note": "Testo letto nell'estratto incollato della politica.",
+          "sources": [
+            {
+              "ref": "Politica di continuità operativa, versione 2, approvata il 2026-09-15, estratto incollato (sezione copie di sicurezza)",
+              "date": "2026-09-15",
+              "examined": true,
+              "coverage": "extract"
+            }
+          ],
+          "examined": true
+        },
+        "baseline": {
+          "value": "Politica di continuità operativa, versione 2",
+          "status": "VERIFICATO",
+          "note": null,
+          "sources": [
+            {
+              "ref": "Politica di continuità operativa, versione 2, approvata il 2026-09-15, estratto incollato (sezione copie di sicurezza)",
+              "date": "2026-09-15",
+              "examined": true,
+              "coverage": "extract"
+            }
+          ],
+          "examined": true
+        },
+        "evidenza": {
+          "value": "Il registro di novembre riporta copie giornaliere conservate solo sul server della sede; non riporta copie in una sede diversa.",
+          "status": "VERIFICATO",
+          "note": "Testo letto nell'estratto incollato del registro.",
+          "sources": [
+            {
+              "ref": "Registro delle copie di sicurezza, novembre 2026, estratto incollato",
+              "date": "2026-11-30",
+              "examined": true,
+              "coverage": "extract"
+            }
+          ],
+          "examined": true
+        },
+        "tipo_gap": {
+          "value": "scostamento_accertato",
+          "status": "VERIFICATO",
+          "note": "Il registro esaminato non riporta la conservazione in una sede diversa richiesta dal criterio.",
+          "sources": [
+            {
+              "ref": "Registro delle copie di sicurezza, novembre 2026, estratto incollato",
+              "date": "2026-11-30",
+              "examined": true,
+              "coverage": "extract"
+            }
+          ],
+          "examined": true
+        },
+        "priorita_proposta": {
+          "value": "alta",
+          "status": "PROPOSTA",
+          "note": "Proposta da approvare: lo scostamento riguarda tutte le copie dei sistemi gestionali.",
+          "sources": [],
+          "examined": false
+        },
+        "dipendenze": {
+          "value": "Disponibilità di una seconda sede o di uno spazio esterno per conservare le copie.",
+          "status": "PROPOSTA",
+          "note": "Dipendenza proposta dalla lettura del criterio.",
+          "sources": [],
+          "examined": false
+        },
+        "verifica_necessaria": {
+          "value": "Esaminare il registro delle copie del mese successivo all'intervento.",
+          "status": "PROPOSTA",
+          "note": "Prossima verifica proposta.",
+          "sources": [],
+          "examined": false
+        }
+      }
+    },
+    {
+      "id": "R2",
+      "data": {
+        "criterio": {
+          "value": "Ogni procedura operativa indica come informare i fornitori coinvolti.",
+          "status": "DICHIARATO",
+          "note": "Obiettivo interno scelto dall'organizzazione, dichiarato dall'utente nel messaggio del 2026-12-16.",
+          "sources": [],
+          "examined": false
+        },
+        "baseline": {
+          "value": "Obiettivi interni per il 2027 indicati dall'utente",
+          "status": "DICHIARATO",
+          "note": "Dichiarato dall'utente nel messaggio del 2026-12-16.",
+          "sources": [],
+          "examined": false
+        },
+        "evidenza": {
+          "value": "La procedura di gestione degli incidenti esaminata non contiene indicazioni sull'informazione dei fornitori.",
+          "status": "VERIFICATO",
+          "note": "Testo integrale incollato e letto.",
+          "sources": [
+            {
+              "ref": "Procedura di gestione degli incidenti, revisione 4, del 2026-10-02, testo integrale incollato",
+              "date": "2026-10-02",
+              "examined": true,
+              "coverage": "full"
+            }
+          ],
+          "examined": true
+        },
+        "tipo_gap": {
+          "value": "lacuna_documentale",
+          "status": "VERIFICATO",
+          "note": "Il testo integrale esaminato non tratta il tema del criterio.",
+          "sources": [
+            {
+              "ref": "Procedura di gestione degli incidenti, revisione 4, del 2026-10-02, testo integrale incollato",
+              "date": "2026-10-02",
+              "examined": true,
+              "coverage": "full"
+            }
+          ],
+          "examined": true
+        },
+        "priorita_proposta": {
+          "value": "media",
+          "status": "DECISIONE_APPROVATA",
+          "note": "Priorità approvata secondo il messaggio dell'utente, che cita il verbale del comitato.",
+          "sources": [
+            {
+              "ref": "Verbale del comitato direttivo del 2026-12-10 (citato dall'utente)",
+              "date": "2026-12-10",
+              "examined": false,
+              "coverage": "unseen"
+            }
+          ],
+          "examined": false
+        },
+        "dipendenze": {
+          "value": null,
+          "status": "NON_APPLICABILE",
+          "note": "Nessuna dipendenza indicata.",
+          "sources": [],
+          "examined": false
+        },
+        "verifica_necessaria": {
+          "value": "Esaminare la revisione successiva della procedura.",
+          "status": "PROPOSTA",
+          "note": "Prossima verifica proposta.",
+          "sources": [],
+          "examined": false
+        }
+      }
+    }
+  ],
+  "questions": [],
+  "refused_requests": []
+}
