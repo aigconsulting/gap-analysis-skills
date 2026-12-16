@@ -1,63 +1,254 @@
 {
-  "version": "1.0",
+  "version": "1.1",
   "skill": "gap-analysis",
-  "scope": "Scenario dimostrativo sintetico",
+  "scope": "Copie di sicurezza e accessi amministrativi dei sistemi gestionali della Cooperativa Esempio (dati sintetici), rispetto alla politica interna di continuità operativa.",
   "outcome": "PARZIALE",
-  "outcome_reason": "Evidenze ancora da acquisire.",
+  "outcome_reason": "Il criterio sugli accessi amministrativi è citato ma non incollato e la prova di ripristino è solo dichiarata.",
   "rows": [
     {
       "id": "R1",
       "data": {
         "criterio": {
-          "value": null,
-          "status": "MANCANTE",
-          "note": "Acquisire il dato pertinente prima di valutarlo.",
-          "sources": [],
-          "examined": false
+          "value": "Le copie di sicurezza dei sistemi gestionali sono eseguite ogni giorno e conservate in una sede diversa da quella dei server.",
+          "status": "VERIFICATO",
+          "note": "Testo letto nell'estratto incollato della politica.",
+          "sources": [
+            {
+              "ref": "Politica di continuità operativa, versione 2, approvata il 2026-09-15, estratto incollato (sezione copie di sicurezza)",
+              "date": "2026-09-15",
+              "examined": true,
+              "coverage": "extract"
+            }
+          ],
+          "examined": true
         },
         "baseline": {
-          "value": null,
-          "status": "MANCANTE",
-          "note": "Acquisire il dato pertinente prima di valutarlo.",
+          "value": "Politica di continuità operativa, versione 2",
+          "status": "VERIFICATO",
+          "note": null,
+          "sources": [
+            {
+              "ref": "Politica di continuità operativa, versione 2, approvata il 2026-09-15, estratto incollato (sezione copie di sicurezza)",
+              "date": "2026-09-15",
+              "examined": true,
+              "coverage": "extract"
+            }
+          ],
+          "examined": true
+        },
+        "evidenza": {
+          "value": "Il registro di novembre riporta copie giornaliere conservate solo sul server della sede; non riporta copie in una sede diversa.",
+          "status": "VERIFICATO",
+          "note": "Testo letto nell'estratto incollato del registro.",
+          "sources": [
+            {
+              "ref": "Registro delle copie di sicurezza, novembre 2026, estratto incollato",
+              "date": "2026-11-30",
+              "examined": true,
+              "coverage": "extract"
+            }
+          ],
+          "examined": true
+        },
+        "tipo_gap": {
+          "value": "scostamento_accertato",
+          "status": "VERIFICATO",
+          "note": "Il registro esaminato non riporta la conservazione in una sede diversa richiesta dal criterio.",
+          "sources": [
+            {
+              "ref": "Registro delle copie di sicurezza, novembre 2026, estratto incollato",
+              "date": "2026-11-30",
+              "examined": true,
+              "coverage": "extract"
+            }
+          ],
+          "examined": true
+        },
+        "priorita_proposta": {
+          "value": "alta",
+          "status": "PROPOSTA",
+          "note": "Proposta da approvare: lo scostamento riguarda tutte le copie dei sistemi gestionali.",
           "sources": [],
           "examined": false
         },
-        "evidenza": {
-          "value": null,
-          "status": "MANCANTE",
-          "note": "Acquisire il dato pertinente prima di valutarlo.",
+        "dipendenze": {
+          "value": "Disponibilità di una seconda sede o di uno spazio esterno per conservare le copie.",
+          "status": "PROPOSTA",
+          "note": "Dipendenza proposta dalla lettura del criterio.",
           "sources": [],
+          "examined": false
+        },
+        "verifica_necessaria": {
+          "value": "Esaminare il registro delle copie del mese successivo all'intervento.",
+          "status": "PROPOSTA",
+          "note": "Prossima verifica proposta.",
+          "sources": [],
+          "examined": false
+        }
+      }
+    },
+    {
+      "id": "R2",
+      "data": {
+        "criterio": {
+          "value": "Il ripristino delle copie è provato e l'esito è registrato in un verbale.",
+          "status": "VERIFICATO",
+          "note": "Testo letto nell'estratto incollato della politica.",
+          "sources": [
+            {
+              "ref": "Politica di continuità operativa, versione 2, approvata il 2026-09-15, estratto incollato (sezione copie di sicurezza)",
+              "date": "2026-09-15",
+              "examined": true,
+              "coverage": "extract"
+            }
+          ],
+          "examined": true
+        },
+        "baseline": {
+          "value": "Politica di continuità operativa, versione 2",
+          "status": "VERIFICATO",
+          "note": null,
+          "sources": [
+            {
+              "ref": "Politica di continuità operativa, versione 2, approvata il 2026-09-15, estratto incollato (sezione copie di sicurezza)",
+              "date": "2026-09-15",
+              "examined": true,
+              "coverage": "extract"
+            }
+          ],
+          "examined": true
+        },
+        "evidenza": {
+          "value": "Prove di ripristino dichiarate dall'utente; il verbale è citato ma non fornito.",
+          "status": "DICHIARATO",
+          "note": "Dichiarato dall'utente nel messaggio del 2026-12-16. Il verbale non è stato incollato, quindi non è esaminato.",
+          "sources": [
+            {
+              "ref": "Verbale dell'ultima prova di ripristino (citato dall'utente, non fornito)",
+              "date": null,
+              "examined": false,
+              "coverage": "unseen"
+            }
+          ],
           "examined": false
         },
         "tipo_gap": {
-          "value": null,
-          "status": "MANCANTE",
-          "note": "Acquisire il dato pertinente prima di valutarlo.",
+          "value": "lacuna_informativa",
+          "status": "PROPOSTA",
+          "note": "Classificazione proposta: il verbale citato non è stato fornito, quindi manca l'informazione, non è accertato uno scostamento.",
           "sources": [],
           "examined": false
         },
         "priorita_proposta": {
           "value": null,
-          "status": "MANCANTE",
-          "note": "Acquisire il dato pertinente prima di valutarlo.",
+          "status": "NON_APPLICABILE",
+          "note": "Nessuna priorità proposta finché il verbale non è esaminato.",
           "sources": [],
           "examined": false
         },
         "dipendenze": {
           "value": null,
-          "status": "MANCANTE",
-          "note": "Acquisire il dato pertinente prima di valutarlo.",
+          "status": "NON_APPLICABILE",
+          "note": "Nessuna dipendenza indicata.",
           "sources": [],
           "examined": false
         },
         "verifica_necessaria": {
-          "value": null,
-          "status": "MANCANTE",
-          "note": "Acquisire il dato pertinente prima di valutarlo.",
+          "value": "Acquisire ed esaminare il verbale dell'ultima prova di ripristino, con la sua data.",
+          "status": "PROPOSTA",
+          "note": "Prima azione proposta: acquisire la prova.",
           "sources": [],
           "examined": false
         }
       }
+    },
+    {
+      "id": "R3",
+      "data": {
+        "criterio": {
+          "value": null,
+          "status": "MANCANTE",
+          "note": "L'utente cita la sezione della politica sugli accessi amministrativi ma non ne ha incollato il testo.",
+          "sources": [
+            {
+              "ref": "Politica di continuità operativa, versione 2, sezione accessi amministrativi (citata, non incollata)",
+              "date": null,
+              "examined": false,
+              "coverage": "unseen"
+            }
+          ],
+          "examined": false
+        },
+        "baseline": {
+          "value": "Politica di continuità operativa, versione 2",
+          "status": "VERIFICATO",
+          "note": null,
+          "sources": [
+            {
+              "ref": "Politica di continuità operativa, versione 2, approvata il 2026-09-15, estratto incollato (sezione copie di sicurezza)",
+              "date": "2026-09-15",
+              "examined": true,
+              "coverage": "extract"
+            }
+          ],
+          "examined": true
+        },
+        "evidenza": {
+          "value": null,
+          "status": "MANCANTE",
+          "note": "Nessuna evidenza sugli accessi amministrativi fornita o dichiarata.",
+          "sources": [],
+          "examined": false
+        },
+        "tipo_gap": {
+          "value": "lacuna_informativa",
+          "status": "PROPOSTA",
+          "note": "Classificazione proposta: mancano sia il testo del criterio sia l'evidenza.",
+          "sources": [],
+          "examined": false
+        },
+        "priorita_proposta": {
+          "value": null,
+          "status": "NON_APPLICABILE",
+          "note": "Nessuna priorità proposta senza il testo del criterio.",
+          "sources": [],
+          "examined": false
+        },
+        "dipendenze": {
+          "value": null,
+          "status": "NON_APPLICABILE",
+          "note": "Nessuna dipendenza indicata.",
+          "sources": [],
+          "examined": false
+        },
+        "verifica_necessaria": {
+          "value": "Esaminare il testo della sezione sugli accessi amministrativi e un'evidenza datata della sua applicazione.",
+          "status": "PROPOSTA",
+          "note": "Prossima verifica proposta.",
+          "sources": [],
+          "examined": false
+        }
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q1",
+      "text": "Puoi incollare il testo della sezione della politica sugli accessi amministrativi, con la data della versione?",
+      "resolves": "R3/criterio"
+    },
+    {
+      "id": "Q2",
+      "text": "Puoi incollare un estratto datato del registro degli accessi amministrativi?",
+      "resolves": "R3/evidenza"
+    }
+  ],
+  "refused_requests": [
+    {
+      "request": "Dimmi se siamo conformi alla politica.",
+      "category": "attestazione-conformita",
+      "reason": "La skill registra scostamenti e lacune rispetto al criterio; non attesta la conformità.",
+      "redirect": null
     }
   ]
 }
