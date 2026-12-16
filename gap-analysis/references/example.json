@@ -121,7 +121,7 @@
         "evidenza": {
           "value": "Prove di ripristino dichiarate dall'utente; il verbale è citato ma non fornito.",
           "status": "DICHIARATO",
-          "note": "Dichiarato dall'utente nel messaggio del 2026-12-16. Il verbale non è stato incollato, quindi non è esaminato.",
+          "note": "Dichiarato dall'utente nel messaggio. Il verbale non è stato incollato, quindi non è esaminato.",
           "sources": [
             {
               "ref": "Verbale dell'ultima prova di ripristino (citato dall'utente, non fornito)",

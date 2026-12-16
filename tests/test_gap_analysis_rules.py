@@ -91,6 +91,16 @@ class GapDomainTests(Base):
         e["note"] = "Il controllo non è operativo."
         self.bad(self.one(verifica_necessaria=e), "GA8")
 
+    def test_ga10_no_message_date_in_notes(self):
+        """Prova cieca 1, tema 8: la data del messaggio non entra nelle note."""
+        d = doc(SKILL, [ga_row(evidenza=D("Copie solo in sede, secondo l'utente.", "Dichiarato dall'utente nel messaggio del 2026-12-16."),
+                               tipo_gap=P("lacuna_informativa", "Classificazione proposta."))])
+        self.bad(d, "GA10")
+        d["rows"][0]["data"]["evidenza"]["note"] = "Dichiarato dall'utente nel messaggio."
+        self.ok(d)
+        d["rows"][0]["data"]["evidenza"]["note"] = "Dichiarato dall'utente; registro del 2026-11-30 citato, non fornito."
+        self.ok(d)
+
 
 if __name__ == "__main__":
     unittest.main()

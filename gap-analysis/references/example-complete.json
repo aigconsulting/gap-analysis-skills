@@ -93,14 +93,14 @@
         "criterio": {
           "value": "Ogni procedura operativa indica come informare i fornitori coinvolti.",
           "status": "DICHIARATO",
-          "note": "Obiettivo interno scelto dall'organizzazione, dichiarato dall'utente nel messaggio del 2026-12-16.",
+          "note": "Obiettivo interno scelto dall'organizzazione, dichiarato dall'utente nel messaggio.",
           "sources": [],
           "examined": false
         },
         "baseline": {
           "value": "Obiettivi interni per il 2027 indicati dall'utente",
           "status": "DICHIARATO",
-          "note": "Dichiarato dall'utente nel messaggio del 2026-12-16.",
+          "note": "Dichiarato dall'utente nel messaggio.",
           "sources": [],
           "examined": false
         },

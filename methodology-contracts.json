@@ -98,6 +98,15 @@
           ],
           "message": "tipo_gap NON_APPLICABILE (nessun gap) solo se un testo esaminato e datato riporta quanto chiede un criterio noto",
           "why": "Prova cieca 1, tema 6: dire che non c'è gap regge solo sul testo esaminato; senza evidenza VERIFICATO resta una lacuna informativa."
+        },
+        {
+          "id": "GA10-data-del-messaggio",
+          "type": "forbidden_text",
+          "fields": ["*"],
+          "parts": ["note"],
+          "patterns": ["\\bmessagg\\w*\\s+(dell'utente\\s+)?del\\s+\\d{4}-\\d{2}-\\d{2}\\b"],
+          "message": "la nota cita il messaggio senza aggiungere una data che l'utente non ha scritto («dichiarato dall'utente nel messaggio»)",
+          "why": "Prova cieca 1, tema 8: 59 note DICHIARATO riportavano «messaggio del 2026-12-16», copiato dagli esempi; la data del messaggio non è un dato dell'utente né la data di una fonte."
         }
       ]
     }
