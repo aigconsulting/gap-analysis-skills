@@ -1,0 +1,63 @@
+{
+  "version": "1.0",
+  "skill": "gap-analysis",
+  "scope": "Scenario dimostrativo sintetico",
+  "outcome": "PARZIALE",
+  "outcome_reason": "Evidenze ancora da acquisire.",
+  "rows": [
+    {
+      "id": "R1",
+      "data": {
+        "criterio": {
+          "value": null,
+          "status": "MANCANTE",
+          "note": "Acquisire il dato pertinente prima di valutarlo.",
+          "sources": [],
+          "examined": false
+        },
+        "baseline": {
+          "value": null,
+          "status": "MANCANTE",
+          "note": "Acquisire il dato pertinente prima di valutarlo.",
+          "sources": [],
+          "examined": false
+        },
+        "evidenza": {
+          "value": null,
+          "status": "MANCANTE",
+          "note": "Acquisire il dato pertinente prima di valutarlo.",
+          "sources": [],
+          "examined": false
+        },
+        "tipo_gap": {
+          "value": null,
+          "status": "MANCANTE",
+          "note": "Acquisire il dato pertinente prima di valutarlo.",
+          "sources": [],
+          "examined": false
+        },
+        "priorita_proposta": {
+          "value": null,
+          "status": "MANCANTE",
+          "note": "Acquisire il dato pertinente prima di valutarlo.",
+          "sources": [],
+          "examined": false
+        },
+        "dipendenze": {
+          "value": null,
+          "status": "MANCANTE",
+          "note": "Acquisire il dato pertinente prima di valutarlo.",
+          "sources": [],
+          "examined": false
+        },
+        "verifica_necessaria": {
+          "value": null,
+          "status": "MANCANTE",
+          "note": "Acquisire il dato pertinente prima di valutarlo.",
+          "sources": [],
+          "examined": false
+        }
+      }
+    }
+  ]
+}
