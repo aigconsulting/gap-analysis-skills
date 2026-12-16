@@ -1,0 +1,11 @@
+{
+  "gap-analysis": [
+    "criterio",
+    "baseline",
+    "evidenza",
+    "tipo_gap",
+    "priorita_proposta",
+    "dipendenze",
+    "verifica_necessaria"
+  ]
+}
