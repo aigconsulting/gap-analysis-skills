@@ -11,7 +11,7 @@ Uso dalla radice del repo:
 Regole comuni: chiavi esatte, vocabolario skills-core 0.4.0, null al posto dei segnaposto, stato ed evidenza
 (VERIFICATO solo con testo esaminato e datato con data completa; DICHIARATO con riferimento al messaggio;
 CONFLITTO_FONTI con due riferimenti distinti e almeno un testo esaminato; DECISIONE_APPROVATA con riferimento
-all'approvazione), domande (al massimo 3, solo su dati aperti), richieste
+all'approvazione), domande (al massimo 3, solo su dati aperti o sulla prova di un fatto DICHIARATO), richieste
 rifiutate (categorie chiuse, escluse dalla scansione dei divieti), divieti testuali (conclusioni, punteggi, norme,
 termini, importi, dati personali, date nelle proposte) e precedenza degli esiti. Regole di dominio: vedi RULE_TYPES.
 
@@ -20,6 +20,7 @@ Revisione dopo la prima prova cieca (2026-12-16), senza cambiare il formato 1.1 
   estratto) sono ammessi importi, termini e riferimenti letti in quel testo; «deve», «occorre» nel testo di una domanda
   non sono un consiglio; `outcome_reason` può nominare la richiesta rifiutata («conclusione di conformità richiesta:
   rifiutata»). Restano vietati conclusioni, giudizi, punteggi e dati personali.
+- domande: `resolves` può indicare anche un fatto (`facts` del contratto) DICHIARATO, per chiederne la prova.
 
 Il validatore controlla la forma e la coerenza della scheda: non verifica che le fonti esistano né che dicano
 quanto riportato, e non valuta la correttezza giuridica, tecnica o editoriale.
@@ -650,7 +651,9 @@ def validate(doc, skill, spec):
         results += not open_here
     # domande
     targets = dict(status_of)
+    askable = {k for k, st in status_of.items() if st in OPEN or (st == "DICHIARATO" and k.split("/", 1)[1] in spec["facts"])}
     if scope is None:
+        askable.add("scope")
         targets["scope"] = "MANCANTE"
     resolved = set()
     if len(doc["questions"]) > MAX_QUESTIONS:
@@ -672,9 +675,9 @@ def validate(doc, skill, spec):
         res = q["resolves"]
         if not isin(res, targets):
             errs.append(f"{ql}: resolves '{res}' non è 'scope' (con scope null) né 'RIGA/campo' di questa scheda")
-        elif targets[res] not in OPEN:
+        elif res not in askable:
             errs.append(f"{ql}: resolves '{res}' ha stato {targets[res]}: si chiede solo su un dato aperto "
-                        "(MANCANTE, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI)")
+                        "(MANCANTE, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI) o sulla prova di un fatto DICHIARATO")
         elif res in resolved:
             errs.append(f"{ql}: '{res}' è già oggetto di un'altra domanda")
         else:

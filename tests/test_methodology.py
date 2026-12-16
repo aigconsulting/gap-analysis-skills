@@ -274,7 +274,7 @@ class CommonStatusTests(Base):
         good = entry(None, "CONFLITTO_FONTI", "I due testi divergono sullo stesso fatto.", [SRC, SRC2])
         d = self.row1("evidenza", good)
         d["rows"][0]["data"]["tipo_gap"] = P("lacuna_informativa", "Classificazione proposta: evidenza in conflitto.")
-        d["questions"].append(q("R1/evidenza", "Q3", "Quale dei due testi descrive il registro corrente?"))
+        d["questions"][2:] = [q("R1/evidenza", "Q3", "Quale dei due testi descrive il registro corrente?")]
         self.ok(d)
         one = copy.deepcopy(d)
         one["rows"][0]["data"]["evidenza"]["sources"] = [dict(SRC)]
@@ -378,7 +378,7 @@ class CommonTextTests(Base):
         d = copy.deepcopy(PARTIAL)
         d["rows"][0]["data"]["evidenza"] = entry(None, status, note, sources)
         d["rows"][0]["data"]["tipo_gap"] = P("lacuna_informativa", "Classificazione proposta: evidenza in conflitto.")
-        d["questions"].append(q("R1/evidenza", "Q3", "Quale dei due testi descrive il registro di ottobre?"))
+        d["questions"][2:] = [q("R1/evidenza", "Q3", "Quale dei due testi descrive il registro di ottobre?")]
         return d
 
     def test_read_amounts_in_open_field_notes(self):
@@ -440,6 +440,19 @@ class QuestionTests(Base):
                 d = copy.deepcopy(PARTIAL)
                 fn(d)
                 self.bad(d)
+
+    def test_question_on_declared_fact(self):
+        """Prova cieca 1, tema 2: si può chiedere la prova di un fatto DICHIARATO, non di una scelta dichiarata."""
+        d = copy.deepcopy(PARTIAL)
+        self.assertEqual(d["rows"][1]["data"]["evidenza"]["status"], "DICHIARATO")
+        self.assertEqual(d["questions"][2]["resolves"], "R2/evidenza")
+        self.ok(d)
+        d["questions"][1] = q("R2/evidenza", "Q2", "Hai anche il registro delle prove di ripristino?")
+        self.bad(d, "già oggetto")
+        d = copy.deepcopy(PARTIAL)
+        d["rows"][1]["data"]["dipendenze"] = D("Ripristino affidato al fornitore.")
+        d["questions"][2] = q("R2/dipendenze", "Q3", "Puoi incollare il contratto con il fornitore?")
+        self.bad(d, "prova di un fatto DICHIARATO")
 
     def test_minimum_questions_on_open_essentials(self):
         d = copy.deepcopy(PARTIAL)
