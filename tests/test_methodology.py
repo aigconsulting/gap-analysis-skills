@@ -536,7 +536,7 @@ class OutcomeTests(Base):
     def test_complete_requires_verified_facts(self):
         d = copy.deepcopy(COMPLETE)
         d["rows"][1]["data"]["evidenza"] = D("La procedura non tratta i fornitori, secondo l'utente.")
-        d["rows"][1]["data"]["tipo_gap"] = entry("lacuna_documentale", "DICHIARATO", MSG)
+        d["rows"][1]["data"]["tipo_gap"] = P("lacuna_informativa", "Classificazione proposta: testo non esaminato.")
         self.bad(d, "fatti")
         d["outcome"], d["outcome_reason"] = "PARZIALE", "Evidenza solo dichiarata per la seconda riga."
         self.ok(d)

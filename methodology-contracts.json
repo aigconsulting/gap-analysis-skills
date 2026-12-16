@@ -21,16 +21,16 @@
           "type": "allowed_values",
           "fields": ["tipo_gap"],
           "values": ["lacuna_informativa", "lacuna_documentale", "scostamento_accertato"],
-          "message": "tipo_gap distingue lacuna informativa (dato o documento non disponibile), lacuna documentale (documento assente o che non tratta il criterio) e scostamento accertato",
+          "message": "tipo_gap distingue lacuna informativa (dato o documento non disponibile o non ricevuto), lacuna documentale (testo esaminato che non tratta il criterio) e scostamento accertato",
           "why": "Separare ciò che manca da ciò che è dimostrato è il cuore della gap analysis: un vocabolario chiuso impedisce formule di giudizio nel campo."
         },
         {
           "id": "GA2-stati-tipo-gap",
           "type": "allowed_status",
           "fields": ["tipo_gap"],
-          "statuses": ["VERIFICATO", "DICHIARATO", "PROPOSTA", "DA_CONFERMARE", "MANCANTE"],
-          "message": "il tipo di gap è VERIFICATO dal testo esaminato, DICHIARATO dall'utente, PROPOSTA come classificazione da confermare, oppure aperto",
-          "why": "Ogni riga è un gap: NON_APPLICABILE non ha senso; IPOTESI e DECISIONE_APPROVATA non descrivono una classificazione."
+          "statuses": ["VERIFICATO", "DICHIARATO", "PROPOSTA", "DA_CONFERMARE", "MANCANTE", "NON_APPLICABILE"],
+          "message": "il tipo di gap è VERIFICATO dal testo esaminato, DICHIARATO dall'utente, PROPOSTA come classificazione da confermare, NON_APPLICABILE se il testo esaminato non mostra un gap (GA9), oppure aperto",
+          "why": "Prova cieca 1, tema 6: un criterio di cui il testo esaminato riporta quanto chiesto si registra con NON_APPLICABILE e nota, invece di forzare lacuna_informativa; IPOTESI e DECISIONE_APPROVATA non descrivono una classificazione."
         },
         {
           "id": "GA3-scostamento-accertato",
@@ -47,18 +47,18 @@
         {
           "id": "GA4-assenza-evidenza",
           "type": "implies",
-          "if": {"field": "evidenza", "status_in": ["MANCANTE", "DA_CONFERMARE", "NON_VERIFICABILE"]},
+          "if": {"field": "evidenza", "status_in": ["MANCANTE", "DA_CONFERMARE", "NON_VERIFICABILE", "CONFLITTO_FONTI"]},
           "then": {"field": "tipo_gap", "value_in": ["lacuna_informativa", null]},
-          "message": "senza evidenza disponibile il gap è una lacuna informativa, mai uno scostamento o una lacuna documentale accertata",
-          "why": "Brief, decisione 6: l'assenza di un documento è una lacuna informativa, mai un controllo inefficace."
+          "message": "senza evidenza utilizzabile (mancante, da confermare, non verificabile o in conflitto) il gap è una lacuna informativa, mai uno scostamento o una lacuna documentale accertata",
+          "why": "Brief, decisione 6: l'assenza di un documento è una lacuna informativa, mai un controllo inefficace. Prova cieca 1, tema 6: lo stesso con due fonti in conflitto, perché la skill non sceglie quale vale."
         },
         {
           "id": "GA5-lacuna-documentale",
           "type": "implies",
           "if": {"field": "tipo_gap", "value_in": ["lacuna_documentale"]},
-          "then": {"field": "evidenza", "status_in": ["VERIFICATO", "DICHIARATO"]},
-          "message": "una lacuna documentale richiede un testo esaminato che non tratta il criterio (VERIFICATO) o la dichiarazione dell'utente che il documento non esiste (DICHIARATO)",
-          "why": "Distingue il documento che non esiste o non tratta il tema (documentale) dal documento solo non fornito (informativa)."
+          "then": {"field": "evidenza", "status_in": ["VERIFICATO"]},
+          "message": "una lacuna documentale richiede un testo esaminato che non tratta il criterio (evidenza VERIFICATO); un documento non ricevuto, anche se dichiarato inesistente, è una lacuna informativa",
+          "why": "Prova cieca 1, tema 6 (scenario 09): «il documento non esiste» detto in chat non distingue un documento inesistente da uno non ricevuto; solo un testo esaminato mostra che il criterio non è trattato."
         },
         {
           "id": "GA6-priorita-proposta",
@@ -87,6 +87,17 @@
           ],
           "message": "le note non qualificano un controllo come non funzionante o non attuato: si registra quale evidenza manca o che cosa dice il testo esaminato",
           "why": "Brief, decisione 6: l'assenza di prova non diventa controllo inefficace; le parole efficace e inefficace sono già vietate dalle regole comuni."
+        },
+        {
+          "id": "GA9-nessun-gap",
+          "type": "implies",
+          "if": {"field": "tipo_gap", "status_in": ["NON_APPLICABILE"]},
+          "then": [
+            {"field": "evidenza", "status_in": ["VERIFICATO"]},
+            {"field": "criterio", "status_in": ["VERIFICATO", "DICHIARATO", "DECISIONE_APPROVATA"]}
+          ],
+          "message": "tipo_gap NON_APPLICABILE (nessun gap) solo se un testo esaminato e datato riporta quanto chiede un criterio noto",
+          "why": "Prova cieca 1, tema 6: dire che non c'è gap regge solo sul testo esaminato; senza evidenza VERIFICATO resta una lacuna informativa."
         }
       ]
     }

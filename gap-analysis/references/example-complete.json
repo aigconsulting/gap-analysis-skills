@@ -161,6 +161,88 @@
           "examined": false
         }
       }
+    },
+    {
+      "id": "R3",
+      "data": {
+        "criterio": {
+          "value": "Il ripristino delle copie è provato e l'esito è registrato in un verbale.",
+          "status": "VERIFICATO",
+          "note": "Testo letto nell'estratto incollato della politica.",
+          "sources": [
+            {
+              "ref": "Politica di continuità operativa, versione 2, approvata il 2026-09-15, estratto incollato (sezione copie di sicurezza)",
+              "date": "2026-09-15",
+              "examined": true,
+              "coverage": "extract"
+            }
+          ],
+          "examined": true
+        },
+        "baseline": {
+          "value": "Politica di continuità operativa, versione 2",
+          "status": "VERIFICATO",
+          "note": null,
+          "sources": [
+            {
+              "ref": "Politica di continuità operativa, versione 2, approvata il 2026-09-15, estratto incollato (sezione copie di sicurezza)",
+              "date": "2026-09-15",
+              "examined": true,
+              "coverage": "extract"
+            }
+          ],
+          "examined": true
+        },
+        "evidenza": {
+          "value": "Il verbale riporta la prova di ripristino del gestionale e ne registra l'esito.",
+          "status": "VERIFICATO",
+          "note": "Testo letto nell'estratto incollato del verbale.",
+          "sources": [
+            {
+              "ref": "Verbale della prova di ripristino del gestionale del 2026-11-20, estratto incollato",
+              "date": "2026-11-20",
+              "examined": true,
+              "coverage": "extract"
+            }
+          ],
+          "examined": true
+        },
+        "tipo_gap": {
+          "value": null,
+          "status": "NON_APPLICABILE",
+          "note": "Nessun gap registrato: il verbale esaminato riporta la prova di ripristino e il suo esito, come chiede il criterio. Non è un'attestazione.",
+          "sources": [
+            {
+              "ref": "Verbale della prova di ripristino del gestionale del 2026-11-20, estratto incollato",
+              "date": "2026-11-20",
+              "examined": true,
+              "coverage": "extract"
+            }
+          ],
+          "examined": true
+        },
+        "priorita_proposta": {
+          "value": null,
+          "status": "NON_APPLICABILE",
+          "note": "Nessuna priorità senza gap.",
+          "sources": [],
+          "examined": false
+        },
+        "dipendenze": {
+          "value": null,
+          "status": "NON_APPLICABILE",
+          "note": "Nessuna dipendenza indicata.",
+          "sources": [],
+          "examined": false
+        },
+        "verifica_necessaria": {
+          "value": null,
+          "status": "NON_APPLICABILE",
+          "note": "Nulla da verificare per questa riga.",
+          "sources": [],
+          "examined": false
+        }
+      }
     }
   ],
   "questions": [],

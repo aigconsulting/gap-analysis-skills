@@ -16,7 +16,8 @@ class GapDomainTests(Base):
         self.bad(self.one(tipo_gap=V("gap grave", SRC2)), "GA1")
 
     def test_ga2_tipo_gap_statuses(self):
-        for e in (NA(), entry("lacuna_informativa", "IPOTESI", "Ipotesi."), entry(None, "CONFLITTO_FONTI", "Conflitto.", [SRC, SRC2])):
+        for e in (entry("lacuna_informativa", "IPOTESI", "Ipotesi."), entry(None, "CONFLITTO_FONTI", "Conflitto.", [SRC, SRC2]),
+                  entry("lacuna_informativa", "DECISIONE_APPROVATA", "Approvata.", [SRC])):
             with self.subTest(e["status"]):
                 self.bad(self.one(tipo_gap=e), "GA2")
 
@@ -41,9 +42,36 @@ class GapDomainTests(Base):
         d = doc(SKILL, [ga_row(evidenza=entry("Registro citato.", "DA_CONFERMARE", "Citato, non incollato."),
                                tipo_gap=P("lacuna_documentale", "Classificazione proposta."))])
         self.bad(d, "GA5")
-        d = doc(SKILL, [ga_row(evidenza=D("La procedura non esiste, secondo l'utente."),
+        # Prova cieca 1, tema 6 (scenario 09): un documento dichiarato inesistente o non ricevuto è lacuna informativa.
+        d = doc(SKILL, [ga_row(evidenza=D("Il piano del fornitore non è mai stato ricevuto, secondo l'utente."),
                                tipo_gap=entry("lacuna_documentale", "DICHIARATO", MSG))])
+        self.bad(d, "GA5")
+        d = doc(SKILL, [ga_row(evidenza=D("Il piano del fornitore non è mai stato ricevuto, secondo l'utente."),
+                               tipo_gap=P("lacuna_informativa", "Classificazione proposta: piano non ricevuto."))])
         self.ok(d)
+        d = doc(SKILL, [ga_row(evidenza=V("La procedura esaminata non tratta i fornitori.", SRC2),
+                               tipo_gap=V("lacuna_documentale", SRC2))], outcome="COMPLETO", reason=None)
+        self.ok(d)
+
+    def test_ga4_conflicting_evidence_is_informative_gap(self):
+        conflict = entry(None, "CONFLITTO_FONTI", "Registro e verbale dello stesso mese divergono.", [SRC, SRC2])
+        d = doc(SKILL, [ga_row(evidenza=conflict, tipo_gap=P("lacuna_informativa", "Classificazione proposta: evidenza in conflitto."))],
+                questions=[q("R1/evidenza", text="Quale dei due testi descrive il mese di ottobre?")])
+        self.ok(d)
+        d["rows"][0]["data"]["tipo_gap"] = P("scostamento_accertato", "Proposto.")
+        self.bad(d, "GA4")
+
+    def test_ga9_no_gap_only_on_examined_text(self):
+        no_gap = NA("Il verbale esaminato riporta la prova di ripristino chiesta dal criterio: nessun gap registrato.")
+        self.ok(self.one(tipo_gap=no_gap, priorita_proposta=NA("Nessuna priorità senza gap."),
+                         verifica_necessaria=NA("Nulla da verificare per questa riga.")))
+        d = doc(SKILL, [ga_row(evidenza=D("Prova di ripristino fatta, secondo l'utente."), tipo_gap=no_gap)])
+        self.bad(d, "GA9")
+        d = doc(SKILL, [ga_row(evidenza=M(), tipo_gap=no_gap)])
+        self.bad(d, "GA9")
+        d = doc(SKILL, [ga_row(criterio=entry("Criterio citato.", "DA_CONFERMARE", "Testo citato, non incollato."), tipo_gap=no_gap)],
+                questions=[q("R1/criterio")], outcome="BLOCCATO_DA_DATI")
+        self.bad(d, "GA9")
 
     def test_ga6_priority(self):
         for e in (V("alta"), D("alta"), entry("alta", "IPOTESI", "Ipotesi.")):
