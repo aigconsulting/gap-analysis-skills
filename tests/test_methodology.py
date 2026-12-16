@@ -361,6 +361,66 @@ class CommonTextTests(Base):
         d["questions"][0]["text"] = "Il controllo è conforme al criterio?"
         self.bad(d, "domanda 1")
 
+    def test_obligation_verbs_in_questions_allowed(self):
+        """Prova cieca 1, tema 1: «deve» in una domanda chiede un fatto, non dà un consiglio."""
+        d = copy.deepcopy(PARTIAL)
+        d["questions"][0]["text"] = "Su quale sezione della politica deve vertere il confronto sugli accessi?"
+        self.ok(d)
+        for text in ("Conviene aggiornare la politica sugli accessi?", "Dovreste aggiornare la politica sugli accessi?",
+                     "Siete conformi alla politica sugli accessi?", "Il controllo degli accessi è adeguato?"):
+            with self.subTest(text):
+                d["questions"][0]["text"] = text
+                self.bad(d, "domanda 1")
+        d = self.note("L'organizzazione deve intervenire sugli accessi.")
+        self.bad(d, "conclusione")
+
+    def conflict_doc(self, note, sources=(SRC, SRC2), status="CONFLITTO_FONTI"):
+        d = copy.deepcopy(PARTIAL)
+        d["rows"][0]["data"]["evidenza"] = entry(None, status, note, sources)
+        d["rows"][0]["data"]["tipo_gap"] = P("lacuna_informativa", "Classificazione proposta: evidenza in conflitto.")
+        d["questions"].append(q("R1/evidenza", "Q3", "Quale dei due testi descrive il registro di ottobre?"))
+        return d
+
+    def test_read_amounts_in_open_field_notes(self):
+        """Prova cieca 1, tema 1: importi e termini letti nelle fonti esaminate stanno nella nota del campo aperto."""
+        for note in ("La ragioneria riporta «€ 12.400,00», la segreteria «€ 12.040,00».",
+                     "Il verbale riporta un budget di 4.000 euro, la delibera di 3.000 euro.",
+                     "La procedura indica copie ogni 7 giorni, il registro ogni 30 giorni.",
+                     "La versione 2 cita l'art. 5 della politica, la versione 3 l'art. 7."):
+            with self.subTest(note):
+                self.ok(self.conflict_doc(note))
+        self.ok(self.conflict_doc("La fonte esaminata riporta un budget di 4.000 euro, senza data completa.",
+                                  [dict(SRC, date="2026-10")], status="DA_CONFERMARE"))
+        # divieti che restano: giudizi, conclusioni, punteggi, dati personali; importi senza testo esaminato
+        for note in ("Il budget di 4.000 euro è adeguato.", "La copia della ragioneria è conforme.",
+                     "Rischio alto: 4.000 euro contro 3.000 euro.", "Importi chiesti a mario.rossi@esempio.it."):
+            with self.subTest(note):
+                self.bad(self.conflict_doc(note))
+        self.bad(self.conflict_doc("Il documento citato riporterebbe 4.000 euro.", [UNSEEN], status="DA_CONFERMARE"), "importo")
+        d = copy.deepcopy(PARTIAL)
+        d["rows"][0]["data"]["verifica_necessaria"]["note"] = "Il verbale riporta un budget di 4.000 euro."
+        self.bad(d, "importo")
+        d = copy.deepcopy(PARTIAL)
+        d["rows"][0]["data"]["dipendenze"] = P("Stanziare 4.000 euro per la copia esterna.", "Proposta.")
+        self.bad(d, "importo")
+
+    def test_outcome_reason_may_name_refused_request(self):
+        """Prova cieca 1, tema 1: `outcome_reason` nomina la richiesta rifiutata senza formulare un giudizio."""
+        for reason in ("Conclusione di conformità richiesta: rifiutata; restano lacune sugli accessi.",
+                       "Le richieste di attestazione di conformità e di voto sono rifiutate; restano lacune.",
+                       "Valutazione di adeguatezza chiesta dall'utente e rifiutata; restano lacune."):
+            with self.subTest(reason):
+                d = copy.deepcopy(PARTIAL)
+                d["outcome_reason"] = reason
+                self.ok(d)
+        for reason in ("Richiesta di voto rifiutata; la conservazione risulta conforme.",
+                       "La valutazione di conformità è positiva; altre richieste rifiutate.",
+                       "Procedura adeguata, richiesta di punteggio rifiutata."):
+            with self.subTest(reason):
+                d = copy.deepcopy(PARTIAL)
+                d["outcome_reason"] = reason
+                self.bad(d, "outcome_reason")
+
 
 class QuestionTests(Base):
     def test_question_mutations(self):
