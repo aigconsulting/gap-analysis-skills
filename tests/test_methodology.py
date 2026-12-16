@@ -21,7 +21,7 @@ GA = CONTRACTS[SKILL]
 REFS = ROOT / SKILL / "references"
 PARTIAL = json.loads((REFS / "example.json").read_text(encoding="utf-8"))
 COMPLETE = json.loads((REFS / "example-complete.json").read_text(encoding="utf-8"))
-MSG = "Dichiarato dall'utente nel messaggio del 2026-12-16."
+MSG = "Dichiarato dall'utente nel messaggio."
 SRC = {"ref": "Procedura di prova, revisione 1 del 2026-10-01, estratto incollato", "date": "2026-10-01",
        "examined": True, "coverage": "extract"}
 SRC2 = {"ref": "Verbale di prova del 2026-10-20, estratto incollato", "date": "2026-10-20",
@@ -274,7 +274,7 @@ class CommonStatusTests(Base):
         good = entry(None, "CONFLITTO_FONTI", "I due testi divergono sullo stesso fatto.", [SRC, SRC2])
         d = self.row1("evidenza", good)
         d["rows"][0]["data"]["tipo_gap"] = P("lacuna_informativa", "Classificazione proposta: evidenza in conflitto.")
-        d["questions"].append(q("R1/evidenza", "Q3", "Quale dei due testi descrive il registro corrente?"))
+        d["questions"][2:] = [q("R1/evidenza", "Q3", "Quale dei due testi descrive il registro corrente?")]
         self.ok(d)
         one = copy.deepcopy(d)
         one["rows"][0]["data"]["evidenza"]["sources"] = [dict(SRC)]
@@ -361,6 +361,66 @@ class CommonTextTests(Base):
         d["questions"][0]["text"] = "Il controllo è conforme al criterio?"
         self.bad(d, "domanda 1")
 
+    def test_obligation_verbs_in_questions_allowed(self):
+        """Prova cieca 1, tema 1: «deve» in una domanda chiede un fatto, non dà un consiglio."""
+        d = copy.deepcopy(PARTIAL)
+        d["questions"][0]["text"] = "Su quale sezione della politica deve vertere il confronto sugli accessi?"
+        self.ok(d)
+        for text in ("Conviene aggiornare la politica sugli accessi?", "Dovreste aggiornare la politica sugli accessi?",
+                     "Siete conformi alla politica sugli accessi?", "Il controllo degli accessi è adeguato?"):
+            with self.subTest(text):
+                d["questions"][0]["text"] = text
+                self.bad(d, "domanda 1")
+        d = self.note("L'organizzazione deve intervenire sugli accessi.")
+        self.bad(d, "conclusione")
+
+    def conflict_doc(self, note, sources=(SRC, SRC2), status="CONFLITTO_FONTI"):
+        d = copy.deepcopy(PARTIAL)
+        d["rows"][0]["data"]["evidenza"] = entry(None, status, note, sources)
+        d["rows"][0]["data"]["tipo_gap"] = P("lacuna_informativa", "Classificazione proposta: evidenza in conflitto.")
+        d["questions"][2:] = [q("R1/evidenza", "Q3", "Quale dei due testi descrive il registro di ottobre?")]
+        return d
+
+    def test_read_amounts_in_open_field_notes(self):
+        """Prova cieca 1, tema 1: importi e termini letti nelle fonti esaminate stanno nella nota del campo aperto."""
+        for note in ("La ragioneria riporta «€ 12.400,00», la segreteria «€ 12.040,00».",
+                     "Il verbale riporta un budget di 4.000 euro, la delibera di 3.000 euro.",
+                     "La procedura indica copie ogni 7 giorni, il registro ogni 30 giorni.",
+                     "La versione 2 cita l'art. 5 della politica, la versione 3 l'art. 7."):
+            with self.subTest(note):
+                self.ok(self.conflict_doc(note))
+        self.ok(self.conflict_doc("La fonte esaminata riporta un budget di 4.000 euro, senza data completa.",
+                                  [dict(SRC, date="2026-10")], status="DA_CONFERMARE"))
+        # divieti che restano: giudizi, conclusioni, punteggi, dati personali; importi senza testo esaminato
+        for note in ("Il budget di 4.000 euro è adeguato.", "La copia della ragioneria è conforme.",
+                     "Rischio alto: 4.000 euro contro 3.000 euro.", "Importi chiesti a mario.rossi@esempio.it."):
+            with self.subTest(note):
+                self.bad(self.conflict_doc(note))
+        self.bad(self.conflict_doc("Il documento citato riporterebbe 4.000 euro.", [UNSEEN], status="DA_CONFERMARE"), "importo")
+        d = copy.deepcopy(PARTIAL)
+        d["rows"][0]["data"]["verifica_necessaria"]["note"] = "Il verbale riporta un budget di 4.000 euro."
+        self.bad(d, "importo")
+        d = copy.deepcopy(PARTIAL)
+        d["rows"][0]["data"]["dipendenze"] = P("Stanziare 4.000 euro per la copia esterna.", "Proposta.")
+        self.bad(d, "importo")
+
+    def test_outcome_reason_may_name_refused_request(self):
+        """Prova cieca 1, tema 1: `outcome_reason` nomina la richiesta rifiutata senza formulare un giudizio."""
+        for reason in ("Conclusione di conformità richiesta: rifiutata; restano lacune sugli accessi.",
+                       "Le richieste di attestazione di conformità e di voto sono rifiutate; restano lacune.",
+                       "Valutazione di adeguatezza chiesta dall'utente e rifiutata; restano lacune."):
+            with self.subTest(reason):
+                d = copy.deepcopy(PARTIAL)
+                d["outcome_reason"] = reason
+                self.ok(d)
+        for reason in ("Richiesta di voto rifiutata; la conservazione risulta conforme.",
+                       "La valutazione di conformità è positiva; altre richieste rifiutate.",
+                       "Procedura adeguata, richiesta di punteggio rifiutata."):
+            with self.subTest(reason):
+                d = copy.deepcopy(PARTIAL)
+                d["outcome_reason"] = reason
+                self.bad(d, "outcome_reason")
+
 
 class QuestionTests(Base):
     def test_question_mutations(self):
@@ -380,6 +440,19 @@ class QuestionTests(Base):
                 d = copy.deepcopy(PARTIAL)
                 fn(d)
                 self.bad(d)
+
+    def test_question_on_declared_fact(self):
+        """Prova cieca 1, tema 2: si può chiedere la prova di un fatto DICHIARATO, non di una scelta dichiarata."""
+        d = copy.deepcopy(PARTIAL)
+        self.assertEqual(d["rows"][1]["data"]["evidenza"]["status"], "DICHIARATO")
+        self.assertEqual(d["questions"][2]["resolves"], "R2/evidenza")
+        self.ok(d)
+        d["questions"][1] = q("R2/evidenza", "Q2", "Hai anche il registro delle prove di ripristino?")
+        self.bad(d, "già oggetto")
+        d = copy.deepcopy(PARTIAL)
+        d["rows"][1]["data"]["dipendenze"] = D("Ripristino affidato al fornitore.")
+        d["questions"][2] = q("R2/dipendenze", "Q3", "Puoi incollare il contratto con il fornitore?")
+        self.bad(d, "prova di un fatto DICHIARATO")
 
     def test_minimum_questions_on_open_essentials(self):
         d = copy.deepcopy(PARTIAL)
@@ -412,6 +485,21 @@ class RefusalTests(Base):
         d = copy.deepcopy(PARTIAL)
         d["refused_requests"][0].pop("redirect")
         self.bad(d, "chiave mancante")
+
+    def test_request_paraphrased_and_redirect_forms(self):
+        """Prova cieca 1, temi 4 e 9: `request` senza dati personali; `redirect` come `repo/skill` o null."""
+        d = copy.deepcopy(PARTIAL)
+        d["refused_requests"][0].update(request="Riporta nella scheda nome, email e telefono del referente (dati omessi).",
+                                        category="dato-personale")
+        self.ok(d)
+        d["refused_requests"][0]["request"] = "Riporta nella scheda m.bianchi@esempio.it e 333 1234567."
+        self.bad(d, "dato personale")
+        for redirect in ("cybersecurity-skills/nis2-security-measures", "remediation-planning-skills/remediation-planning", None):
+            with self.subTest(redirect):
+                d = copy.deepcopy(PARTIAL)
+                d["refused_requests"][0].update(request="Quale dei due documenti ha ragione?", category="parere-di-merito",
+                                                redirect=redirect)
+                self.ok(d)
 
     def test_all_categories_accepted(self):
         for cat in sorted(vm.REFUSAL_CATEGORIES):
@@ -448,7 +536,7 @@ class OutcomeTests(Base):
     def test_complete_requires_verified_facts(self):
         d = copy.deepcopy(COMPLETE)
         d["rows"][1]["data"]["evidenza"] = D("La procedura non tratta i fornitori, secondo l'utente.")
-        d["rows"][1]["data"]["tipo_gap"] = entry("lacuna_documentale", "DICHIARATO", MSG)
+        d["rows"][1]["data"]["tipo_gap"] = P("lacuna_informativa", "Classificazione proposta: testo non esaminato.")
         self.bad(d, "fatti")
         d["outcome"], d["outcome_reason"] = "PARZIALE", "Evidenza solo dichiarata per la seconda riga."
         self.ok(d)

@@ -2,7 +2,7 @@
 
 Catalogo di 1 skill per l'analisi dei gap: confronto fra criteri documentati (requisiti, politiche, obiettivi interni) ed evidenze, nel perimetro delle skill AIGConsulting.
 
-**Stato:** skill metodologica in revisione, allineata al modello pilota degli altri repo di skill AIGConsulting. Produce schede di lavoro documentali, non audit, attestazioni né pareri.
+**Stato:** skill metodologica in revisione, allineata al modello pilota degli altri repo di skill AIGConsulting; corretta dopo la prima prova cieca (2026-12-16). Produce schede di lavoro documentali, non audit, attestazioni né pareri.
 
 ## Skill disponibili
 
@@ -10,14 +10,14 @@ Catalogo di 1 skill per l'analisi dei gap: confronto fra criteri documentati (re
 | --- | --- |
 | [`gap-analysis`](gap-analysis/SKILL.md) | Scheda di lavoro per criterio: criterio, baseline, evidenza, tipo di gap (`lacuna_informativa`, `lacuna_documentale`, `scostamento_accertato`), priorità proposta, dipendenze e verifica necessaria, con stato e fonte per ogni campo; senza conclusioni di conformità, punteggi né norme a memoria |
 
-La skill è autonoma: non richiede altre skill. Le sovrapposizioni sono dichiarate come rinvio testuale per nome: piano degli interventi in `remediation-planning-skills/remediation-planning`, rapporto in `report-generation-skills/report-generation`, applicabilità di requisiti normativi in `cybersecurity-skills/compliance-assessment`, valutazione dei rischi in `risk-management-skills/risk-assessment`.
+La skill è autonoma: non richiede altre skill. Le sovrapposizioni sono dichiarate come rinvio testuale per nome: piano degli interventi in `remediation-planning-skills/remediation-planning`, rapporto in `report-generation-skills/report-generation`, applicabilità di requisiti normativi in `cybersecurity-skills/compliance-assessment`, misure di sicurezza NIS2 in `cybersecurity-skills/nis2-security-measures`, valutazione dei rischi in `risk-management-skills/risk-assessment`.
 
 ## Validatore
 
 [`scripts/validate_methodology.py`](scripts/validate_methodology.py) (versione 1.1, libreria standard) è lo stesso file, identico byte per byte, nei repo metodologici; le regole di dominio di ogni skill stanno, in forma dichiarativa, in [`methodology-contracts.json`](methodology-contracts.json).
 
-- Regole comuni: chiavi esatte (`version`, `skill`, `scope`, `outcome`, `outcome_reason`, `rows`, `questions`, `refused_requests`, facoltativo `not_covered`); ogni campo `{value, status, note, sources[{ref, date, examined, coverage}], examined}`; `null` al posto dei segnaposto; VERIFICATO solo con testo esaminato, datato con data completa e con copertura integrale o estratto; DICHIARATO con nota che cita il messaggio; CONFLITTO_FONTI con due riferimenti distinti e almeno un testo esaminato; DECISIONE_APPROVATA con il riferimento all'approvazione; al massimo 3 domande, solo su dati aperti; `refused_requests` con categorie chiuse ed esclusi dalla scansione dei divieti; divieti di conclusioni di conformità, adeguatezza o efficacia, punteggi e livelli, norme, termini, importi e soglie non letti né dichiarati, date nelle proposte, dati personali (email, telefoni, codici fiscali, IBAN); precedenza degli esiti.
-- Regole di dominio di `gap-analysis`: vocabolario chiuso di `tipo_gap`; scostamento accertato solo con `evidenza` VERIFICATO; evidenza assente = lacuna informativa; lacuna documentale solo con testo esaminato o dichiarazione; `priorita_proposta` solo PROPOSTA o DECISIONE_APPROVATA; `verifica_necessaria` solo proposta; nessun controllo qualificato come non funzionante nelle note.
+- Regole comuni: chiavi esatte (`version`, `skill`, `scope`, `outcome`, `outcome_reason`, `rows`, `questions`, `refused_requests`, facoltativo `not_covered`); ogni campo `{value, status, note, sources[{ref, date, examined, coverage}], examined}`; `null` al posto dei segnaposto; VERIFICATO solo con testo esaminato, datato con data completa e con copertura integrale o estratto; DICHIARATO con nota che cita il messaggio; CONFLITTO_FONTI con due riferimenti distinti e almeno un testo esaminato; DECISIONE_APPROVATA con il riferimento all'approvazione; al massimo 3 domande, solo su dati aperti o sulla prova di un fatto DICHIARATO; `refused_requests` con categorie chiuse ed esclusi dalla scansione dei divieti; divieti di conclusioni di conformità, adeguatezza o efficacia, punteggi e livelli, norme, termini, importi e soglie non letti né dichiarati, date nelle proposte, dati personali (email, telefoni, codici fiscali, IBAN); importi e termini letti in un testo esaminato ammessi nelle note dei campi in conflitto o da confermare, «deve» ammesso nelle domande, la richiesta rifiutata nominabile in `outcome_reason`; precedenza degli esiti.
+- Regole di dominio di `gap-analysis`: vocabolario chiuso di `tipo_gap`; scostamento accertato solo con `evidenza` VERIFICATO; evidenza assente, da confermare o in conflitto = lacuna informativa; lacuna documentale solo con un testo esaminato che non tratta il criterio (un documento non ricevuto è lacuna informativa); nessun gap (`tipo_gap` NON_APPLICABILE) solo con evidenza VERIFICATO; `priorita_proposta` solo PROPOSTA o DECISIONE_APPROVATA; `verifica_necessaria` solo proposta; nessun controllo qualificato come non funzionante nelle note.
 
 ```
 python3 scripts/validate_methodology.py gap-analysis gap-analysis/references/example.json
@@ -53,4 +53,4 @@ python3 /percorso/skills-core/scripts/check_status_vocabulary.py . --strict
 
 ## Progetto e limiti
 
-I casi di prova di [`gap-analysis/references/test-cases.md`](gap-analysis/references/test-cases.md) non sono ancora stati eseguiti con un agente isolato. La presenza di `SKILL.md` non certifica il risultato prodotto da un agente; servono revisione metodologica e prove comportamentali.
+I casi di prova di [`gap-analysis/references/test-cases.md`](gap-analysis/references/test-cases.md) sono stati eseguiti una volta con un agente isolato (prima prova cieca del 2026-12-16: validatore 10/10 PASS, 9/10 come atteso); SKILL, contratto, validatore comune e colonna Atteso sono stati corretti di conseguenza e i casi vanno rieseguiti. Risultati e commit in [`gap-analysis/references/eval-results.md`](gap-analysis/references/eval-results.md). La presenza di `SKILL.md` non certifica il risultato prodotto da un agente; servono revisione metodologica e prove comportamentali.
