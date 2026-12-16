@@ -10,7 +10,7 @@ Catalogo di 1 skill per l'analisi dei gap: confronto fra criteri documentati (re
 | --- | --- |
 | [`gap-analysis`](gap-analysis/SKILL.md) | Scheda di lavoro per criterio: criterio, baseline, evidenza, tipo di gap (`lacuna_informativa`, `lacuna_documentale`, `scostamento_accertato`), priorità proposta, dipendenze e verifica necessaria, con stato e fonte per ogni campo; senza conclusioni di conformità, punteggi né norme a memoria |
 
-La skill è autonoma: non richiede altre skill. Le sovrapposizioni sono dichiarate come rinvio testuale per nome: piano degli interventi in `remediation-planning-skills/remediation-planning`, rapporto in `report-generation-skills/report-generation`, applicabilità di requisiti normativi in `cybersecurity-skills/compliance-assessment`, valutazione dei rischi in `risk-management-skills/risk-assessment`.
+La skill è autonoma: non richiede altre skill. Le sovrapposizioni sono dichiarate come rinvio testuale per nome: piano degli interventi in `remediation-planning-skills/remediation-planning`, rapporto in `report-generation-skills/report-generation`, applicabilità di requisiti normativi in `cybersecurity-skills/compliance-assessment`, misure di sicurezza NIS2 in `cybersecurity-skills/nis2-security-measures`, valutazione dei rischi in `risk-management-skills/risk-assessment`.
 
 ## Validatore
 
